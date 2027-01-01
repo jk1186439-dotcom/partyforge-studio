@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拼场台 PartyForge · 剧本杀排场拼场</title>
+<meta name="description" content="剧本杀店排场拼场台：房间/DM双冲突守卫、缺人提醒、候补凑局匹配、拼场文案一键生成。纯本地离线，免注册。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="top glass">
+  <div class="brand"><span class="logo" aria-hidden="true">🎭</span>
+    <div><h1>拼场台 <span>PartyForge</span></h1><p>剧本杀排场 · 拼场 · 候补凑局，纯本地离线</p></div>
+  </div>
+  <div class="top-actions">
+    <label class="datepick">日期 <input type="date" id="dateInput"></label>
+    <button id="themeBtn" class="btn ghost" type="button">深色</button>
+  </div>
+</header>
+<main>
+  <section class="stats" id="stats" aria-label="今日概览"></section>
+  <section class="glass card" id="issuesCard"><h2>⚠ 守卫提醒</h2><div id="issues"></div></section>
+  <section class="glass card"><h2>🕐 房间时间轴</h2><div id="timeline"></div>
+    <p class="hint">横条为场次占用（含清场时间），颜色：绿=可开场 金=拼场中 紫=已满 红=冲突/超员。</p></section>
+  <section class="glass card"><h2>🎬 今日场次</h2><div id="sessions" class="sessions"></div>
+    <div class="addrow">
+      <select id="newScript" aria-label="剧本"></select>
+      <select id="newRoom" aria-label="房间"></select>
+      <select id="newDm" aria-label="DM"></select>
+      <input type="time" id="newStart" value="19:00" aria-label="开始时间">
+      <input type="number" id="newBooked" value="0" min="0" max="60" aria-label="已报人数">
+      <button id="addSession" class="btn primary" type="button">＋ 加一场</button>
+    </div>
+    <p class="hint" id="slotHint"></p>
+  </section>
+  <section class="glass card"><h2>🧩 候补凑局</h2><div id="matches"></div>
+    <div id="waitlist"></div>
+    <div class="addrow">
+      <input id="wlName" placeholder="客人昵称" aria-label="客人昵称">
+      <input type="number" id="wlSize" value="1" min="1" max="20" aria-label="人数">
+      <select id="wlScript" aria-label="想玩的本"></select>
+      <input type="time" id="wlEarliest" value="13:00" aria-label="最早到店">
+      <input type="time" id="wlLatest" value="20:00" aria-label="最晚开场">
+      <button id="addWait" class="btn" type="button">＋ 加候补</button>
+    </div>
+  </section>
+  <section class="glass card"><h2>📚 剧本库</h2><div id="scripts"></div>
+    <button id="addScript" class="btn" type="button">＋ 加剧本</button></section>
+  <section class="glass card cols">
+    <div><h2>🚪 房间</h2><div id="rooms"></div><button id="addRoom" class="btn" type="button">＋ 加房间</button></div>
+    <div><h2>🎤 DM</h2><div id="dms"></div><button id="addDm" class="btn" type="button">＋ 加 DM</button></div>
+  </section>
+  <section class="glass card"><h2>⚙ 店铺设置与导出</h2>
+    <div class="settings">
+      <label>清场分钟 <input type="number" id="setTurnover" min="0" max="240"></label>
+      <label>每场房间成本¥ <input type="number" id="setRoomCost" min="0"></label>
+      <label>营业开始 <input type="time" id="setOpenStart"></label>
+      <label>营业结束 <input type="time" id="setOpenEnd"></label>
+    </div>
+    <div class="actions">
+      <button id="copyBoard" class="btn primary" type="button">📋 复制拼场公告</button>
+      <button id="dlCsv" class="btn" type="button">导出 CSV</button>
+      <button id="dlJson" class="btn" type="button">备份 JSON</button>
+      <label class="btn filebtn">导入 JSON<input type="file" id="importJson" accept=".json,application/json" hidden></label>
+      <button id="printBtn" class="btn" type="button">打印排场表</button>
+      <button id="demoBtn" class="btn ghost" type="button">恢复虚构示例</button>
+    </div>
+    <pre id="boardPreview" class="board"></pre>
+    <p class="hint">数据只存在本机浏览器，不上传。示例中的剧本/人名均为虚构。定金与跳车规则请以店内约定为准，本工具不处理支付。</p>
+  </section>
+</main>
+<footer>拼场台 PartyForge · MIT · <a href="https://github.com/jk1186439-dotcom/partyforge-studio" rel="noopener">GitHub</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
